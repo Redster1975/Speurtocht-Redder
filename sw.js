@@ -15,14 +15,14 @@ const FILES_TO_CACHE = [
 "./config.js",
 "./manifest.json",
 
-"./Assets/schatkaart.png",
-"./Assets/huilende-piet.jpg",
+"./assests/schatkaart.png",
+"./assests/huilende-piet.jpg",
 
-"./Assets/locatie1.jpg",
-"./Assets/locatie2.jpg",
-"./Assets/locatie3.jpg",
-"./Assets/locatie4.jpg",
-"./Assets/locatie5.jpg"
+"./assests/locatie1.jpg",
+"./assests/locatie2.jpg",
+"./assests/locatie3.jpg",
+"./assests/locatie4.jpg",
+"./assests/locatie5.jpg"
 
 ];
 
