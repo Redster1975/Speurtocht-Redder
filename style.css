@@ -1,0 +1,676 @@
+/* =====================================
+   DE VERDWENEN ZAK VAN SINTERKLAAS
+   PREMIUM EDITION V2.0
+===================================== */
+
+/* ==========================
+   RESET
+========================== */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html,
+body{
+width:100%;
+height:100%;
+overflow:hidden;
+font-family:"Trebuchet MS",Verdana,sans-serif;
+background:#06274a;
+color:white;
+}
+
+/* ==========================
+   HULPKLASSEN
+========================== */
+
+.hidden{
+display:none !important;
+}
+
+/* ==========================
+   BASIS SCHERMEN
+========================== */
+
+.screen{
+position:absolute;
+inset:0;
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:5;
+}
+
+/* ==========================
+   CANVAS EFFECTEN
+========================== */
+
+#starsCanvas,
+#confettiCanvas{
+position:fixed;
+inset:0;
+pointer-events:none;
+}
+
+#starsCanvas{
+z-index:50;
+}
+
+#confettiCanvas{
+z-index:9000;
+}
+
+/* ==========================
+   OCEAAN
+========================== */
+
+#ocean{
+position:fixed;
+inset:0;
+background:
+radial-gradient(
+circle at top,
+#0b5ea8,
+#083056 75%
+);
+animation:oceanPulse 8s infinite;
+z-index:-10;
+}
+
+@keyframes oceanPulse{
+0%{filter:brightness(1);}
+50%{filter:brightness(1.15);}
+100%{filter:brightness(1);}
+}
+
+/* ==========================
+   INTRO
+========================== */
+
+.introCard{
+background:rgba(0,0,0,.45);
+padding:40px;
+width:90%;
+max-width:900px;
+text-align:center;
+border-radius:30px;
+backdrop-filter:blur(10px);
+box-shadow:0 0 40px rgba(255,215,0,.4);
+}
+
+.introCard h1{
+font-size:3rem;
+color:#FFD700;
+margin-bottom:20px;
+}
+
+.introCard p{
+font-size:1.2rem;
+line-height:1.8;
+}
+
+/* ==========================
+   BUTTONS
+========================== */
+
+.goldButton{
+padding:15px 35px;
+border:none;
+border-radius:20px;
+margin-top:20px;
+font-size:18px;
+font-weight:bold;
+cursor:pointer;
+background:
+linear-gradient(
+180deg,
+#fff5ad,
+#ffc400
+);
+color:#333;
+transition:.3s ease;
+box-shadow:
+0 0 25px rgba(255,215,0,.5);
+}
+
+.goldButton:hover{
+transform:
+translateY(-3px)
+scale(1.05);
+}
+
+/* ==========================
+   SCHATKAART
+========================== */
+
+.mapWrapper{
+position:relative;
+width:95vw;
+height:95vh;
+}
+
+#treasureMap{
+width:100%;
+height:100%;
+object-fit:contain;
+animation:
+mapFloat 8s ease-in-out infinite;
+}
+
+@keyframes mapFloat{
+0%{transform:translateY(0);}
+50%{transform:translateY(-8px);}
+100%{transform:translateY(0);}
+}
+
+/* ==========================
+   ROUTE
+========================== */
+
+#routeLayer{
+position:absolute;
+inset:0;
+pointer-events:none;
+}
+
+#routePath{
+stroke:#FFD700;
+stroke-width:12;
+fill:none;
+stroke-linecap:round;
+filter:
+drop-shadow(
+0 0 15px gold
+);
+transition:
+stroke-dashoffset 3s ease;
+}
+
+/* ==========================
+   KRUISEN
+========================== */
+
+.cross{
+position:absolute;
+width:70px;
+height:70px;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:26px;
+font-weight:bold;
+cursor:pointer;
+transition:.4s;
+z-index:100;
+}
+
+.cross.active{
+background:#ff0000;
+color:white;
+box-shadow:0 0 25px red;
+animation:pulse 1.2s infinite;
+}
+
+.cross.completed{
+background:#FFD700;
+color:#222;
+box-shadow:0 0 35px gold;
+}
+
+.cross.locked{
+background:#757575;
+color:white;
+opacity:.7;
+}
+
+.cross span{
+position:absolute;
+top:-22px;
+left:50%;
+transform:translateX(-50%);
+font-size:12px;
+font-weight:bold;
+white-space:nowrap;
+color:white;
+text-shadow:0 0 10px black;
+}
+
+@keyframes pulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.15);}
+100%{transform:scale(1);}
+}
+
+/* Posities */
+
+#cross1{top:27%;left:29%;}
+#cross2{top:31%;left:45%;}
+#cross3{top:36%;left:61%;}
+#cross4{top:62%;left:63%;}
+#cross5{top:72%;left:83%;}
+
+/* ==========================
+   TOPBAR
+========================== */
+
+.topBar{
+position:absolute;
+top:15px;
+left:15px;
+z-index:500;
+}
+
+#resetBtn{
+padding:10px 18px;
+border:none;
+border-radius:12px;
+font-weight:bold;
+cursor:pointer;
+background:white;
+color:#222;
+}
+
+/* ==========================
+   MODALS
+========================== */
+
+.modal{
+position:fixed;
+inset:0;
+display:flex;
+justify-content:center;
+align-items:center;
+background:rgba(0,0,0,.8);
+padding:20px;
+overflow-y:auto;
+z-index:1000;
+}
+
+.modalCard{
+width:min(700px,95vw);
+background:white;
+color:#222;
+padding:25px;
+border-radius:30px;
+text-align:center;
+box-shadow:
+0 0 50px rgba(255,215,0,.4);
+animation:
+modalIn .35s ease;
+}
+
+@keyframes modalIn{
+from{
+opacity:0;
+transform:
+translateY(20px)
+scale(.95);
+}
+to{
+opacity:1;
+transform:
+translateY(0)
+scale(1);
+}
+}
+
+/* ==========================
+   FOTO'S
+========================== */
+
+.locationImage{
+width:100%;
+max-height:450px;
+border-radius:20px;
+object-fit:cover;
+margin-bottom:15px;
+}
+
+.sadPiet{
+width:100%;
+max-height:400px;
+border-radius:20px;
+object-fit:cover;
+margin-bottom:20px;
+}
+
+/* ==========================
+   INPUT
+========================== */
+
+input{
+width:100%;
+padding:15px;
+margin-top:15px;
+border-radius:15px;
+border:2px solid #ddd;
+font-size:18px;
+outline:none;
+}
+
+input:focus{
+border-color:#FFD700;
+box-shadow:
+0 0 15px rgba(255,215,0,.4);
+}
+
+/* ==========================
+   TEKSTEN
+========================== */
+
+#remainingAttempts{
+margin-top:15px;
+font-weight:bold;
+font-size:18px;
+color:#b40000;
+}
+
+#errorText{
+font-size:20px;
+font-weight:bold;
+margin:15px 0;
+}
+
+#hintText{
+font-style:italic;
+margin-top:10px;
+color:#555;
+}
+
+#locationStory{
+margin-top:15px;
+line-height:1.7;
+font-size:18px;
+}
+
+/* ==========================
+   PAARD
+========================== */
+
+#horseAnimation{
+font-size:90px;
+margin:20px 0;
+animation:
+horseBounce .8s infinite alternate;
+}
+
+@keyframes horseBounce{
+from{
+transform:translateY(0);
+}
+to{
+transform:translateY(-15px);
+}
+}
+
+/* ==========================
+   STERREN
+========================== */
+
+.star-particle{
+position:fixed;
+bottom:-20px;
+width:6px;
+height:6px;
+background:#FFD700;
+border-radius:50%;
+box-shadow:
+0 0 15px gold,
+0 0 30px rgba(255,215,0,.6);
+pointer-events:none;
+animation:
+starFloat linear;
+z-index:60;
+}
+
+@keyframes starFloat{
+0%{
+transform:translateY(0);
+opacity:0;
+}
+15%{
+opacity:1;
+}
+100%{
+transform:translateY(-115vh);
+opacity:0;
+}
+}
+
+/* ==========================
+   VUURTOREN
+========================== */
+
+#lighthouseBeam{
+position:fixed;
+width:700px;
+height:700px;
+left:50%;
+bottom:-280px;
+transform-origin:center;
+background:
+conic-gradient(
+rgba(255,255,180,.35),
+transparent 40deg
+);
+opacity:.25;
+animation:
+beamRotate 18s linear infinite;
+z-index:4;
+}
+
+@keyframes beamRotate{
+100%{
+transform:rotate(360deg);
+}
+}
+
+/* ==========================
+   VULKAAN
+========================== */
+
+#volcanoSmoke{
+position:fixed;
+top:8%;
+left:56%;
+width:140px;
+height:140px;
+border-radius:50%;
+background:
+radial-gradient(
+circle,
+rgba(255,255,255,.25),
+transparent 70%
+);
+filter:blur(25px);
+animation:
+smokeRise 10s linear infinite;
+z-index:5;
+}
+
+@keyframes smokeRise{
+0%{
+opacity:.4;
+transform:
+translateY(10px)
+scale(.8);
+}
+100%{
+opacity:0;
+transform:
+translateY(-180px)
+scale(2.4);
+}
+}
+
+/* ==========================
+   SCHIP
+========================== */
+
+#pirateShip{
+position:fixed;
+top:18%;
+left:6%;
+width:140px;
+animation:
+shipFloat 4s ease-in-out infinite;
+z-index:15;
+}
+
+@keyframes shipFloat{
+0%{
+transform:
+rotate(-2deg)
+translateY(0);
+}
+50%{
+transform:
+rotate(2deg)
+translateY(-10px);
+}
+100%{
+transform:
+rotate(-2deg)
+translateY(0);
+}
+}
+
+/* ==========================
+   HAAI
+========================== */
+
+#shark{
+position:fixed;
+bottom:18%;
+left:-180px;
+width:130px;
+animation:
+swimShark 20s linear infinite;
+z-index:14;
+}
+
+@keyframes swimShark{
+0%{left:-180px;}
+100%{left:110%;}
+}
+
+/* ==========================
+   FIREWORKS
+========================== */
+
+#fireworksLayer{
+position:fixed;
+inset:0;
+pointer-events:none;
+z-index:9500;
+}
+
+.firework{
+position:absolute;
+width:8px;
+height:8px;
+border-radius:50%;
+background:#FFD700;
+box-shadow:0 0 12px gold;
+}
+
+/* ==========================
+   FINALE
+========================== */
+
+.finalCard{
+background:rgba(0,0,0,.55);
+padding:40px;
+width:92%;
+max-width:900px;
+border-radius:30px;
+text-align:center;
+backdrop-filter:blur(10px);
+}
+
+.finalCard h1{
+font-size:4rem;
+color:#FFD700;
+animation:
+finalGlow 2s infinite;
+}
+
+@keyframes finalGlow{
+0%{text-shadow:0 0 10px gold;}
+50%{text-shadow:0 0 40px gold;}
+100%{text-shadow:0 0 10px gold;}
+}
+
+#treasureContent{
+margin-top:25px;
+}
+
+.treasureImage{
+width:100%;
+border-radius:20px;
+margin-bottom:20px;
+}
+
+.letter{
+background:#f4e2b2;
+color:#222;
+padding:25px;
+border-radius:20px;
+line-height:1.8;
+text-align:left;
+}
+
+.letter h2{
+margin-bottom:15px;
+color:#8e0000;
+}
+
+/* ==========================
+   MOBIEL
+========================== */
+
+@media(max-width:768px){
+
+.introCard h1{
+font-size:2rem;
+}
+
+.finalCard h1{
+font-size:2.2rem;
+}
+
+.cross{
+width:50px;
+height:50px;
+font-size:18px;
+}
+
+.cross span{
+font-size:10px;
+}
+
+.locationImage{
+max-height:260px;
+}
+
+.sadPiet{
+max-height:260px;
+}
+
+#horseAnimation{
+font-size:60px;
+}
+
+#pirateShip{
+width:90px;
+}
+
+#shark{
+width:90px;
+}
+
+}

@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>
+De Verdwenen Zak van Sinterklaas
+</title>
+
+<meta
+name="theme-color"
+content="#c00000">
+
+<link
+rel="manifest"
+href="manifest.json">
+
+<link
+rel="stylesheet"
+href="style.css">
+
+</head>
+
+<body>
+
+<!-- Achtergrond -->
+
+<div id="ocean"></div>
+
+<div id="lighthouseBeam"></div>
+
+<div id="volcanoSmoke"></div>
+
+<img
+id="pirateShip"
+src="assets/ship.png"
+alt="Piratenschip">
+
+<img
+id="shark"
+src="assets/shark.png"
+alt="Haai">
+
+<canvas id="starsCanvas"></canvas>
+
+<canvas id="confettiCanvas"></canvas>
+
+<!-- INTRO SCHERM -->
+
+<section
+id="introScreen"
+class="screen">
+
+<div class="introCard">
+
+<h1>
+🎁 De Verdwenen Zak van Sinterklaas
+</h1>
+
+<p>
+
+O nee!
+
+De grote zak van Sinterklaas is verdwenen.
+
+Piet heeft overal gezocht maar kan hem nergens vinden.
+
+Volg de schatkaart, los de geheime codes op en help om alle pakjes terug te vinden.
+
+</p>
+
+<button
+id="startBtn"
+class="goldButton">
+
+Start Avontuur
+
+</button>
+
+</div>
+
+</section>
+
+<!-- KAART -->
+
+<section
+id="mapScreen"
+class="screen hidden">
+
+<div class="topBar">
+
+<button id="resetBtn">
+
+↺ Opnieuw Beginnen
+
+</button>
+
+</div>
+
+<div class="mapWrapper">
+
+<img
+src="assets/schatkaart.png"
+id="treasureMap"
+alt="Schatkaart">
+
+<svg id="routeLayer">
+
+<path id="routePath"></path>
+
+</svg>
+
+<div id="cross1" class="cross active">
+1
+<span>Tik hier!</span>
+</div>
+
+<div id="cross2" class="cross locked">
+2
+</div>
+
+<div id="cross3" class="cross locked">
+3
+</div>
+
+<div id="cross4" class="cross locked">
+4
+</div>
+
+<div id="cross5" class="cross locked">
+5
+</div>
+
+</div>
+
+</section>
+
+<!-- LOCATIE MODAL -->
+
+<section
+id="locationModal"
+class="modal hidden">
+
+<div class="modalCard">
+
+<h2 id="locationTitle">
+Locatie
+</h2>
+
+<img
+id="locationImage"
+class="locationImage"
+src=""
+alt="Locatie">
+
+<p id="locationStory">
+Verhaal
+</p>
+
+<input
+id="codeInput"
+type="text"
+placeholder="Typ de geheime code">
+
+<button
+id="submitCode"
+class="goldButton">
+
+Controleer Code
+
+</button>
+
+<div id="remainingAttempts">
+
+Nog 3 pogingen
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FOUT MODAL -->
+
+<section
+id="errorModal"
+class="modal hidden">
+
+<div class="modalCard">
+
+<img
+src="assets/huilende-piet.jpg"
+class="sadPiet"
+alt="Huilende Piet">
+
+<h2>
+
+Oei...
+
+</h2>
+
+<p id="errorText"></p>
+
+<p id="hintText"></p>
+
+<button
+id="closeError"
+class="goldButton">
+
+Verder zoeken
+
+</button>
+
+</div>
+
+</section>
+
+<!-- SUCCES MODAL -->
+
+<section
+id="successModal"
+class="modal hidden">
+
+<div class="modalCard">
+
+<h2>
+
+⭐ Goed Gedaan! ⭐
+
+</h2>
+
+<div id="horseAnimation">
+
+🐴
+
+</div>
+
+<p>
+
+Amerigo heeft weer een aanwijzing achtergelaten!
+
+</p>
+
+<button
+id="continueBtn"
+class="goldButton">
+
+Verder
+
+</button>
+
+</div>
+
+</section>
+
+<!-- FINALE -->
+
+<section
+id="finalScreen"
+class="screen hidden">
+
+<div class="finalCard">
+
+<h1>
+
+🎉 GEFELICITEERD 🎉
+
+</h1>
+
+<p>
+
+Jullie hebben de verdwenen zak teruggevonden!
+
+</p>
+
+<button
+id="openTreasure"
+class="goldButton">
+
+Open de Schat
+
+</button>
+
+<div
+id="treasureContent"
+class="hidden">
+
+<img
+src="assets/locatie5.jpg"
+class="treasureImage"
+alt="Schat">
+
+<div class="letter">
+
+<h2>
+
+Brief van Sinterklaas
+
+</h2>
+
+<p>
+
+Beste speurneuzen,
+
+</p>
+
+<p>
+
+Wat hebben jullie fantastisch geholpen!
+
+Dankzij jullie slimme speurwerk is de verdwenen zak teruggevonden.
+
+</p>
+
+<p>
+
+Piet en ik zijn ontzettend trots op jullie.
+
+</p>
+
+<p>
+
+Geniet van alle cadeautjes, pepernoten en lekkernijen.
+
+</p>
+
+<p>
+
+Hartelijke groet,
+
+</p>
+
+<p>
+
+🎅 Sinterklaas
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FIREWORKS -->
+
+<div id="fireworksLayer"></div>
+
+<!-- AUDIO -->
+
+<audio
+id="successSound"
+preload="auto">
+</audio>
+
+<audio
+id="failSound"
+preload="auto">
+</audio>
+
+<audio
+id="horseSound"
+preload="auto">
+</audio>
+
+<audio
+id="fireworkSound"
+preload="auto">
+</audio>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+
+</body>
+
+</html>
