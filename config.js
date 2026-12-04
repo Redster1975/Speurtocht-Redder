@@ -100,7 +100,7 @@ const LOCATIONS = [
     "🚤 De Verborgen Stoomboot",
 
     image:
-    "assets/locatie1.jpg",
+    "Assets/locatie1.jpg",
 
     code:
     "PEPERNOOT",
@@ -128,7 +128,7 @@ De eerste aanwijzing is gevonden.
     "🧺 Het Pieten Waslokaal",
 
     image:
-    "assets/locatie2.jpg",
+    "Assets/locatie2.jpg",
 
     code:
     "STOOMBOOT",
@@ -154,7 +154,7 @@ Het spoor gaat verder.
     "🪜 De Geheime Trap",
 
     image:
-    "assets/locatie3.jpg",
+    "Assets/locatie3.jpg",
 
     code:
     "MIJTER",
@@ -180,7 +180,7 @@ Amerigo heeft weer goed geholpen!
     "🎹 De Magische Piano",
 
     image:
-    "assets/locatie4.jpg",
+    "Assets/locatie4.jpg",
 
     code:
     "MARSEPEIN",
@@ -207,7 +207,7 @@ Nog één stap te gaan.
     "🐴 De Stal van Amerigo",
 
     image:
-    "assets/locatie5.jpg",
+    "Assets/locatie5.jpg",
 
     code:
     "AMERIGO",
@@ -270,19 +270,19 @@ y: 72
 const AUDIO = {
 
     success:
-    "assets/success.mp3",
+    "Assets/success.mp3",
 
     fail:
-    "assets/fail.mp3",
+    "Assets/fail.mp3",
 
     horse:
-    "assets/horse.mp3",
+    "Assets/horse.mp3",
 
     fireworks:
-    "assets/fireworks.mp3",
+    "Assets/fireworks.mp3",
 
     background:
-    "assets/music.mp3"
+    "Assets/music.mp3"
 
 };
 
@@ -312,15 +312,15 @@ const CACHE_FILES = [
 "config.js",
 "manifest.json",
 
-"assets/schatkaart.png",
+"Assets/schatkaart.png",
 
-"assets/huilende-piet.jpg",
+"Assets/huilende-piet.jpg",
 
-"assets/locatie1.jpg",
-"assets/locatie2.jpg",
-"assets/locatie3.jpg",
-"assets/locatie4.jpg",
-"assets/locatie5.jpg"
+"Assets/locatie1.jpg",
+"Assets/locatie2.jpg",
+"Assets/locatie3.jpg",
+"Assets/locatie4.jpg",
+"Assets/locatie5.jpg"
 
 ];
 
