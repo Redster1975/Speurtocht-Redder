@@ -136,12 +136,13 @@ caches
 .then(cache => {
 
 if(
-copy.status === 200
+event.request.method === "GET" &&
+networkResponse.status === 200
 ){
 
 cache.put(
 event.request,
-copy
+networkResponse.clone()
 );
 
 }
