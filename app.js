@@ -92,6 +92,11 @@ document.getElementById(
    AUDIO
 ========================== */
 
+const backgroundMusic =
+document.getElementById(
+"backgroundMusic"
+);
+
 const successSound =
 document.getElementById(
 "successSound"
@@ -145,6 +150,15 @@ registerServiceWorker();
 
 function loadAudio(){
 
+if(backgroundMusic){
+
+backgroundMusic.src =
+AUDIO.background;
+
+backgroundMusic.volume =
+0.3;
+
+}
 if(successSound){
 
 successSound.src =
