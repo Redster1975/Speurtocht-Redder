@@ -233,6 +233,13 @@ openTreasureChest
 
 function startAdventure(){
 
+if(backgroundMusic){
+
+backgroundMusic.play()
+.catch(()=>{});
+
+}
+
 introScreen.classList.add(
 "hidden"
 );
