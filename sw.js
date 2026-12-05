@@ -135,11 +135,17 @@ caches
 
 .then(cache => {
 
+if(
+copy.status === 200
+){
+
 cache.put(
 event.request,
 copy
 );
 
+}
+   
 });
 
 }
