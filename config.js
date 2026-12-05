@@ -312,10 +312,10 @@ const CACHE_FILES = [
 "config.js",
 "manifest.json",
 
+"assests/icon-512.png",
 "assests/schatkaart.png",
-
 "assests/huilende-piet.jpg",
-
+"assests/icon-192.png",
 "assests/locatie1.jpg",
 "assests/locatie2.jpg",
 "assests/locatie3.jpg",
