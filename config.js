@@ -57,7 +57,7 @@ Piet heeft overal gezocht maar hij kan hem nergens vinden.
 
 Gelukkig heeft Amerigo overal geheime aanwijzingen achtergelaten.
 
-Volg de schatkaart, los de raadsels op en vind de verdwenen zak terug.
+Anna, Jacky, Ami, Elena, Emily en Morrison. Volg de schatkaart, los de raadsels op en vind de verdwenen zak terug.
 
 `;
 
@@ -134,7 +134,7 @@ De eerste aanwijzing is gevonden.
     "STOOMBOOT",
 
     hint:
-    "Hier worden pietenpakken gewassen.",
+    "Hier stonden vroeger koeien maar nu worden er pietenpakken gewassen.",
 
     story: `
 Een natte Piet zag hier iets glinsteren
@@ -213,7 +213,7 @@ Nog één stap te gaan.
     "AMERIGO",
 
     hint:
-    "Zoek waar Amerigo zijn rustplaats heeft.",
+    "Zoek waar Amerigo vroeger zijn rustplaats had.",
 
     story: `
 Jullie zijn er bijna!
