@@ -105,61 +105,51 @@ event => {
 
 event.respondWith(
 
-caches
-.match(event.request)
+caches.match(
+event.request
+)
 
-.then(response => {
+.then(cached => {
 
-if(response){
-
-return response;
-
+if(cached){
+return cached;
 }
 
 return fetch(
 event.request
 )
 
-.then(networkResponse => {
+.then(response => {
+
+/* alleen succesvolle requests opslaan */
 
 if(
-event.request.method ===
-"GET"
+response &&
+response.status === 200 &&
+response.type === "basic"
 ){
 
-const copy =
-networkResponse.clone();
+const responseToCache =
+response.clone();
 
-caches
-.open(CACHE_NAME)
+caches.open(
+CACHE_NAME
+)
 
 .then(cache => {
 
-if(
-event.request.method === "GET" &&
-networkResponse.status === 200
-){
-
 cache.put(
 event.request,
-networkResponse.clone()
+responseToCache
 );
 
-}
-   
 });
 
 }
 
-return networkResponse;
+/* originele response teruggeven */
 
-})
-
-.catch(() => {
-
-return caches.match(
-"./index.html"
-);
+return response;
 
 });
 
@@ -167,8 +157,7 @@ return caches.match(
 
 );
 
-}
-);
+});
 
 /* ==========================
    UPDATE
